@@ -15,7 +15,13 @@
       "people": [
         {
           "name": "gur",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1795929595778,
+              "duration": 15,
+              "end": null
+            }
+          ]
         },
         {
           "name": "Employee 2",
