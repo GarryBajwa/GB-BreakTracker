@@ -1,6 +1,6 @@
 {
   "names": [
-    "Employee 1",
+    "gur",
     "Employee 2",
     "Employee 3",
     "Employee 4",
@@ -10,5 +10,46 @@
     "Employee 8",
     "Employee 9"
   ],
-  "shifts": {}
+  "shifts": {
+    "2026-11-28": {
+      "people": [
+        {
+          "name": "gur",
+          "breaks": []
+        },
+        {
+          "name": "Employee 2",
+          "breaks": []
+        },
+        {
+          "name": "Employee 3",
+          "breaks": []
+        },
+        {
+          "name": "Employee 4",
+          "breaks": []
+        },
+        {
+          "name": "Employee 5",
+          "breaks": []
+        },
+        {
+          "name": "Employee 6",
+          "breaks": []
+        },
+        {
+          "name": "Employee 7",
+          "breaks": []
+        },
+        {
+          "name": "Employee 8",
+          "breaks": []
+        },
+        {
+          "name": "Employee 9",
+          "breaks": []
+        }
+      ]
+    }
+  }
 }
