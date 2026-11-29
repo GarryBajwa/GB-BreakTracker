@@ -8,7 +8,7 @@
     "SMRN",
     "ISC",
     "RVNA",
-    "Employee 9"
+    "tmna"
   ],
   "shifts": {
     "2026-11-28": {
@@ -68,7 +68,7 @@
           "breaks": []
         },
         {
-          "name": "Employee 9",
+          "name": "tmna",
           "breaks": []
         }
       ]
