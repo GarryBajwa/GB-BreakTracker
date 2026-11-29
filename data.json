@@ -45,7 +45,14 @@
         },
         {
           "name": "GRDP",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1795930836926,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "JGDP",
