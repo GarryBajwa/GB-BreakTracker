@@ -1,6 +1,6 @@
 {
   "names": [
-    "gur",
+    "gurw",
     "amn",
     "GRDP",
     "JGDP",
@@ -59,6 +59,46 @@
               "end": 1795948977431
             }
           ]
+        },
+        {
+          "name": "JGDP",
+          "breaks": []
+        },
+        {
+          "name": "JGR",
+          "breaks": []
+        },
+        {
+          "name": "SMRN",
+          "breaks": []
+        },
+        {
+          "name": "ISC",
+          "breaks": []
+        },
+        {
+          "name": "RVNA",
+          "breaks": []
+        },
+        {
+          "name": "tmna",
+          "breaks": []
+        }
+      ]
+    },
+    "2026-11-29": {
+      "people": [
+        {
+          "name": "gurw",
+          "breaks": []
+        },
+        {
+          "name": "amn",
+          "breaks": []
+        },
+        {
+          "name": "GRDP",
+          "breaks": []
         },
         {
           "name": "JGDP",
