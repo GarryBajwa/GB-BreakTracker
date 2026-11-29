@@ -35,7 +35,13 @@
         },
         {
           "name": "Employee 2",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1795929647450,
+              "duration": 30,
+              "end": null
+            }
+          ]
         },
         {
           "name": "Employee 3",
