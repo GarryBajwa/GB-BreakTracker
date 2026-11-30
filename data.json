@@ -122,7 +122,14 @@
         },
         {
           "name": "tmna",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1795996896591,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
         }
       ]
     }
