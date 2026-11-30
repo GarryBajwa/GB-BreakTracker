@@ -109,7 +109,14 @@
         },
         {
           "name": "JGDP",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1796003287485,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
         },
         {
           "name": "JGR",
