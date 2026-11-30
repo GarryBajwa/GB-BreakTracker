@@ -4,7 +4,7 @@
     "amn",
     "jgr",
     "JGDP",
-    "JGR",
+    "grdp",
     "SMRN",
     "ISC",
     "RVNA",
@@ -126,7 +126,7 @@
           ]
         },
         {
-          "name": "JGR",
+          "name": "grdp",
           "breaks": []
         },
         {
