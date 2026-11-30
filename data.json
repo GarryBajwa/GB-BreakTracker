@@ -2,7 +2,7 @@
   "names": [
     "gurw",
     "amn",
-    "GRDP",
+    "jgr",
     "JGDP",
     "JGR",
     "SMRN",
@@ -104,7 +104,7 @@
           "breaks": []
         },
         {
-          "name": "GRDP",
+          "name": "jgr",
           "breaks": [
             {
               "start": 1796004769326,
