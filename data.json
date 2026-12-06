@@ -476,6 +476,53 @@
           ]
         }
       ]
+    },
+    "2026-12-06": {
+      "people": [
+        {
+          "name": "gurw",
+          "breaks": []
+        },
+        {
+          "name": "amn",
+          "breaks": []
+        },
+        {
+          "name": "jgr",
+          "breaks": []
+        },
+        {
+          "name": "JGDP",
+          "breaks": []
+        },
+        {
+          "name": "grdp",
+          "breaks": []
+        },
+        {
+          "name": "SMRN",
+          "breaks": []
+        },
+        {
+          "name": "ISC",
+          "breaks": [
+            {
+              "start": 1796600259268,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "RVNA",
+          "breaks": []
+        },
+        {
+          "name": "tmna",
+          "breaks": []
+        }
+      ]
     }
   }
 }
