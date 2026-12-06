@@ -370,6 +370,12 @@
               "duration": 15,
               "slot": "rest",
               "end": 1796535223507
+            },
+            {
+              "start": 1796546970995,
+              "duration": 30,
+              "slot": "meal2",
+              "end": null
             }
           ]
         },
