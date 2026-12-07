@@ -514,7 +514,14 @@
         },
         {
           "name": "JGDP",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1796612639241,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "grdp",
