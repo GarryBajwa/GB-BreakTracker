@@ -736,7 +736,14 @@
         },
         {
           "name": "grdp",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797050682801,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
         },
         {
           "name": "SMRN",
