@@ -739,7 +739,14 @@
         },
         {
           "name": "tmna",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797042236989,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         }
       ]
     }
