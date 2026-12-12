@@ -770,7 +770,14 @@
         },
         {
           "name": "ISC",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797050725604,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
         },
         {
           "name": "RVNA",
