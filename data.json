@@ -882,7 +882,14 @@
         },
         {
           "name": "jgr",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797124958762,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
         },
         {
           "name": "JGDP",
