@@ -916,7 +916,14 @@
         },
         {
           "name": "RVNA",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797125055570,
+              "duration": 30,
+              "slot": "meal2",
+              "end": null
+            }
+          ]
         },
         {
           "name": "tmna",
