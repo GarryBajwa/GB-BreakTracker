@@ -867,7 +867,14 @@
       "people": [
         {
           "name": "gurw",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797127181113,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "amn",
