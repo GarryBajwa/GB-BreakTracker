@@ -1302,10 +1302,6 @@
           ]
         },
         {
-          "name": "ISC",
-          "breaks": []
-        },
-        {
           "name": "RVNA",
           "breaks": []
         },
@@ -1322,7 +1318,6 @@
       "amn",
       "JGDP",
       "SMRN",
-      "ISC",
       "RVNA",
       "tmna"
     ],
