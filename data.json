@@ -1289,7 +1289,8 @@
               "slot": "meal1",
               "end": 1797569630840
             }
-          ]
+          ],
+          "removed": true
         },
         {
           "name": "SMRN",
@@ -1308,7 +1309,6 @@
   "rosters": {
     "wka": [],
     "wkp": [
-      "JGDP",
       "SMRN"
     ],
     "wea": [],
