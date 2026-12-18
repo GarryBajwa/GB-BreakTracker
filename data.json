@@ -1269,10 +1269,6 @@
     "2026-12-17_wkp": {
       "people": [
         {
-          "name": "gurw",
-          "breaks": []
-        },
-        {
           "name": "amn",
           "breaks": [
             {
@@ -1327,5 +1323,30 @@
         }
       ]
     }
+  },
+  "rosters": {
+    "wka": [],
+    "wkp": [
+      "amn",
+      "jgr",
+      "JGDP",
+      "grdp",
+      "SMRN",
+      "ISC",
+      "RVNA",
+      "tmna"
+    ],
+    "wea": [],
+    "wep": [
+      "gurw",
+      "amn",
+      "jgr",
+      "JGDP",
+      "grdp",
+      "SMRN",
+      "ISC",
+      "RVNA",
+      "tmna"
+    ]
   }
 }
