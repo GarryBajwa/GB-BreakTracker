@@ -1302,10 +1302,6 @@
           ]
         },
         {
-          "name": "RVNA",
-          "breaks": []
-        },
-        {
           "name": "tmna",
           "breaks": []
         }
@@ -1318,7 +1314,6 @@
       "amn",
       "JGDP",
       "SMRN",
-      "RVNA",
       "tmna"
     ],
     "wea": [],
