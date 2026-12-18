@@ -1265,6 +1265,53 @@
           ]
         }
       ]
+    },
+    "2026-12-17_wkp": {
+      "people": [
+        {
+          "name": "gurw",
+          "breaks": []
+        },
+        {
+          "name": "amn",
+          "breaks": [
+            {
+              "start": 1797568301451,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "jgr",
+          "breaks": []
+        },
+        {
+          "name": "JGDP",
+          "breaks": []
+        },
+        {
+          "name": "grdp",
+          "breaks": []
+        },
+        {
+          "name": "SMRN",
+          "breaks": []
+        },
+        {
+          "name": "ISC",
+          "breaks": []
+        },
+        {
+          "name": "RVNA",
+          "breaks": []
+        },
+        {
+          "name": "tmna",
+          "breaks": []
+        }
+      ]
     }
   }
 }
