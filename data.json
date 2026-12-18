@@ -1301,16 +1301,15 @@
               "slot": "meal1",
               "end": 1797569633605
             }
-          ]
+          ],
+          "removed": true
         }
       ]
     }
   },
   "rosters": {
     "wka": [],
-    "wkp": [
-      "SMRN"
-    ],
+    "wkp": [],
     "wea": [],
     "wep": [
       "gurw",
