@@ -1304,7 +1304,14 @@
         },
         {
           "name": "SMRN",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797568884624,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "ISC",
