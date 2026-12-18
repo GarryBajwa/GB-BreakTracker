@@ -1280,10 +1280,6 @@
           ]
         },
         {
-          "name": "jgr",
-          "breaks": []
-        },
-        {
           "name": "JGDP",
           "breaks": [
             {
@@ -1328,7 +1324,6 @@
     "wka": [],
     "wkp": [
       "amn",
-      "jgr",
       "JGDP",
       "grdp",
       "SMRN",
