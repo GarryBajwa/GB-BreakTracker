@@ -1307,6 +1307,10 @@
         {
           "name": "sanm",
           "breaks": []
+        },
+        {
+          "name": "stvir",
+          "breaks": []
         }
       ]
     }
@@ -1314,7 +1318,8 @@
   "rosters": {
     "wka": [],
     "wkp": [
-      "sanm"
+      "sanm",
+      "stvir"
     ],
     "wea": [],
     "wep": [
