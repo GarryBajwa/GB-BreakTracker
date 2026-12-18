@@ -1291,10 +1291,6 @@
           ]
         },
         {
-          "name": "grdp",
-          "breaks": []
-        },
-        {
           "name": "SMRN",
           "breaks": [
             {
@@ -1325,7 +1321,6 @@
     "wkp": [
       "amn",
       "JGDP",
-      "grdp",
       "SMRN",
       "ISC",
       "RVNA",
