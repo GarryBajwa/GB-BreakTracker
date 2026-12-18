@@ -1277,7 +1277,8 @@
               "slot": "rest",
               "end": 1797569242138
             }
-          ]
+          ],
+          "removed": true
         },
         {
           "name": "JGDP",
@@ -1307,7 +1308,6 @@
   "rosters": {
     "wka": [],
     "wkp": [
-      "amn",
       "JGDP",
       "SMRN"
     ],
