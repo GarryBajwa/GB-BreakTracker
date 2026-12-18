@@ -1303,13 +1303,19 @@
             }
           ],
           "removed": true
+        },
+        {
+          "name": "sanm",
+          "breaks": []
         }
       ]
     }
   },
   "rosters": {
     "wka": [],
-    "wkp": [],
+    "wkp": [
+      "sanm"
+    ],
     "wea": [],
     "wep": [
       "gurw",
