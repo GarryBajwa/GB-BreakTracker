@@ -1313,6 +1313,53 @@
           "breaks": []
         }
       ]
+    },
+    "2026-12-18": {
+      "people": [
+        {
+          "name": "gurw",
+          "breaks": []
+        },
+        {
+          "name": "amn",
+          "breaks": []
+        },
+        {
+          "name": "jgr",
+          "breaks": []
+        },
+        {
+          "name": "JGDP",
+          "breaks": []
+        },
+        {
+          "name": "grdp",
+          "breaks": []
+        },
+        {
+          "name": "SMRN",
+          "breaks": []
+        },
+        {
+          "name": "ISC",
+          "breaks": [
+            {
+              "start": 1797641040466,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "RVNA",
+          "breaks": []
+        },
+        {
+          "name": "tmna",
+          "breaks": []
+        }
+      ]
     }
   },
   "rosters": {
