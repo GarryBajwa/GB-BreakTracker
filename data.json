@@ -1322,7 +1322,14 @@
         },
         {
           "name": "amn",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797642297914,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "jgr",
