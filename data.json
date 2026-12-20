@@ -1533,7 +1533,14 @@
         },
         {
           "name": "amn",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797730239147,
+              "duration": 15,
+              "slot": "rest",
+              "end": null
+            }
+          ]
         },
         {
           "name": "jgr",
