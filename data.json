@@ -1777,7 +1777,14 @@
         },
         {
           "name": "grdp",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1797820285551,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "SMRN",
