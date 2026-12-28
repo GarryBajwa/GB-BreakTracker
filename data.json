@@ -1940,6 +1940,53 @@
           ]
         }
       ]
+    },
+    "2026-12-27": {
+      "people": [
+        {
+          "name": "gurw",
+          "breaks": [
+            {
+              "start": 1798421879474,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
+        },
+        {
+          "name": "amn",
+          "breaks": []
+        },
+        {
+          "name": "jgr",
+          "breaks": []
+        },
+        {
+          "name": "JGDP",
+          "breaks": []
+        },
+        {
+          "name": "grdp",
+          "breaks": []
+        },
+        {
+          "name": "SMRN",
+          "breaks": []
+        },
+        {
+          "name": "ISC",
+          "breaks": []
+        },
+        {
+          "name": "RVNA",
+          "breaks": []
+        },
+        {
+          "name": "tmna",
+          "breaks": []
+        }
+      ]
     }
   },
   "rosters": {
