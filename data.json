@@ -2019,6 +2019,12 @@
               "duration": 30,
               "slot": "meal1",
               "end": 1798430347274
+            },
+            {
+              "start": 1798442244745,
+              "duration": 30,
+              "slot": "meal2",
+              "end": null
             }
           ]
         },
