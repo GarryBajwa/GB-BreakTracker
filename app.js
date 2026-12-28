@@ -20,13 +20,13 @@ function initRosters(d){
 }
 function day(){return store.shifts[recordKey(date)]||{people:roster(store).map(name=>({name,breaks:[]}))};}
 function active(){return day().people.filter(p=>p.breaks.some(b=>!b.end)).length;}
-function msg(s){$("notice").textContent=s;}
+function msg(s){$("notice").textContent=s;const target=$("adjust-result");if(adjustment&&target){target.textContent=s;}}
 function headers(){return {Accept:"application/vnd.github+json",...(token?{Authorization:"Bearer "+token}:{})};}
 let retryAfter=0;
 async function read(){let res=await fetch(api+"?ref=main",{headers:headers(),cache:"no-store"});if(!res.ok){let body=await res.json().catch(()=>({}));let remaining=res.headers.get("x-ratelimit-remaining"),reset=res.headers.get("x-ratelimit-reset"),retry=res.headers.get("retry-after");if(remaining==="0"&&reset)retryAfter=Number(reset)*1000;else if(retry)retryAfter=Date.now()+Number(retry)*1000;else if(res.status===403)retryAfter=Date.now()+60000;throw Error("GitHub "+res.status+": "+(body.message||res.statusText)+(retryAfter>Date.now()?" · Retry after "+fmt(retryAfter):""));}retryAfter=0;let j=await res.json();return {sha:j.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content),c=>c.charCodeAt(0))))};}
 function status(t){$("sync").textContent=t;}
 async function refresh(){if(busy||Date.now()<retryAfter)return;busy=true;try{let j=await read();if(j.sha!==sha||!ready){store=j.data;sha=j.sha;ready=true;render();}status("Synced "+fmt(Date.now())+(token?" · Token entered":" · Read only"));}catch(e){status("Sync failed");msg(e.message); }finally{busy=false;}}
-async function change(fn){if(!token)return msg("Connect a GitHub token first.");if(busy)return msg("Sync in progress. Please try again.");busy=true;try{for(let attempt=0;attempt<3;attempt++){let j=await read(),d=j.data;fn(d);let bytes=new TextEncoder().encode(JSON.stringify(d,null,2)),encoded=btoa(Array.from(bytes,x=>String.fromCharCode(x)).join(""));let res=await fetch(api,{method:"PUT",headers:{...headers(),"Content-Type":"application/json"},body:JSON.stringify({message:"Update break tracker",content:encoded,sha:j.sha,branch:"main"})});if(res.status===409)continue;if(!res.ok)throw Error("GitHub write failed: "+res.status);let result=await res.json();store=d;sha=result.content.sha;ready=true;msg("Saved to GitHub");status("Saved "+fmt(Date.now()));render();return;}throw Error("Concurrent update; please retry.");}catch(e){status("Save failed");msg(e.message+" — check token Contents read/write permission.");}finally{busy=false;}}
+async function change(fn){if(!token)return msg("Connect a GitHub token first.");if(busy)return msg("Sync in progress. Please try again.");busy=true;try{for(let attempt=0;attempt<3;attempt++){let j=await read(),d=j.data;fn(d);let bytes=new TextEncoder().encode(JSON.stringify(d,null,2)),encoded=btoa(Array.from(bytes,x=>String.fromCharCode(x)).join(""));let res=await fetch(api,{method:"PUT",headers:{...headers(),"Content-Type":"application/json"},body:JSON.stringify({message:"Update break tracker",content:encoded,sha:j.sha,branch:"main"})});if(res.status===409)continue;if(!res.ok){let body=await res.json().catch(()=>({}));throw Error("GitHub write failed ("+res.status+"): "+(body.message||res.statusText)+(res.status===401||res.status===403?" — check token Contents read/write permission.":""));}let result=await res.json();store=d;sha=result.content.sha;ready=true;msg("Saved to GitHub");status("Saved "+fmt(Date.now()));render();return;}throw Error("Concurrent update; please retry.");}catch(e){status("Save failed");msg(e.message);}finally{busy=false;}}
 function ensure(d,dt){initRosters(d);return d.shifts[recordKey(dt)]??={people:roster(d).map(name=>({name,breaks:[]}))};}
 function saveRoster(d,people){d.rosters[selected]=people.filter(p=>!p.removed).map(p=>p.name);}
 const weekendSlots=[{id:'meal1',duration:30,label:'30 min #1'},{id:'rest',duration:15,label:'15 min'},{id:'meal2',duration:30,label:'30 min #2'}];
@@ -52,15 +52,16 @@ function shiftTime(dt,value,windowBounds=bounds){
   if(n<windowBounds[0]||n>windowBounds[1])throw Error("Time must be within this shift.");
   const wall=Date.parse(dt+"T00:00:00Z")+Math.round(n*60000);
   const candidates=new Set();
-  for(let offset=-14;offset<=14;offset+=0.5){
-    const t=wall+offset*3600000,p=parts(t);
-    if(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)===wall)candidates.add(t);
+  for(const sample of [wall-86400000,wall,wall+86400000]){
+    const p=parts(sample),offset=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-sample;
+    const t=wall-offset,q=parts(t);
+    if(Date.UTC(+q.year,+q.month-1,+q.day,+q.hour,+q.minute,+q.second)===wall)candidates.add(t);
   }
   if(candidates.size!==1)throw Error("This clock time is ambiguous or does not exist due to a daylight-saving change.");
   return [...candidates][0];
 }
 function timeInputValue(t){if(t==null)return "";let p=parts(t);return p.hour+":"+p.minute+":"+p.second;}
-function sameWall(value,t){const displayed=timeInputValue(t);return value===displayed||value+":00"===displayed;}
+function sameWall(value,t){const displayed=timeInputValue(t);return value===displayed||value===displayed.slice(0,5)||value+":00"===displayed;}
 function currentAdjustment(dt,shift,now=Date.now()){return shift===autoShift(now)&&dt===shiftDate()&&minute(now)<span();}
 function recordSignature(b){return b?JSON.stringify([b.start,b.end??null,b.duration,b.slot??null]):"";}
 function applyAdjustment(data,request,now=Date.now()){
@@ -117,8 +118,8 @@ function renderAdjustment(){
   const slot=slots.find(x=>x.id===slotSelect.value),b=p.breaks.find(x=>slotOf(p,x)===slot.id);
   root.append(el("p",b?"Recorded: "+fmt(b.start)+" – "+(b.end?fmt(b.end):"still on break"):"No break recorded. Enter the actual start time."));
   const startInput=el("input"),endInput=el("input");
-  for(const input of [startInput,endInput]){input.type="time";input.step="1";input.oninput=()=>{adjustDraft=true;};}
-  startInput.value=timeInputValue(b?.start);endInput.value=timeInputValue(b?.end);
+  for(const input of [startInput,endInput]){input.type="time";input.step="60";input.onfocus=()=>{adjustDraft=true;};input.oninput=()=>{adjustDraft=true;};}
+  startInput.value=timeInputValue(b?.start).slice(0,5);endInput.value=timeInputValue(b?.end).slice(0,5);
   field("Actual start",startInput);field("Actual return (leave blank if still on break)",endInput);
   const preview=el("p");root.append(preview);
   function updatePreview(){
@@ -127,16 +128,18 @@ function renderAdjustment(){
   for(const input of [startInput,endInput])input.addEventListener("input",updatePreview);
   updatePreview();
   const actions=el("div",undefined,"adjust-actions");
-  actions.append(button("Save adjustment",()=>{
+  const result=el("p");result.id="adjust-result";result.setAttribute("role","status");result.textContent=$("notice").textContent;let saving=false;
+  actions.append(button("Save adjustment",async()=>{
     if(!token){msg("Connect a GitHub token first.");return;}
-    if(busy){msg("Sync in progress. Please retry.");return;}
+    if(saving)return;
     if(!startInput.value){msg("Enter the actual start time.");return;}
     const pin=prompt("Enter supervisor PIN to save adjustment");
     if(pin===null)return;if(pin.trim()!==String(3200+65)){msg("Incorrect supervisor PIN.");return;}
     const request={dt:date,shift:selected,index:Number(employee.value),expected:p.name,slotId:slot.id,signature:recordSignature(b),startValue:startInput.value,endValue:endInput.value};
-    change(data=>{applyAdjustment(data,request);adjustDraft=false;});
+    saving=true;adjustDraft=true;msg("Saving adjustment…");
+    try{for(let n=0;busy&&n<50;n++)await new Promise(resolve=>setTimeout(resolve,100));if(busy){msg("GitHub is still syncing. Please try again.");return;}await change(data=>{applyAdjustment(data,request);adjustDraft=false;});}finally{saving=false;}
   }),button("Reload / discard edits",()=>{adjustDraft=false;renderAdjustment();refresh();}));
-  root.append(actions);
+  root.append(actions,result);
   if(b?.adjustments?.length){const details=el("details"),title=el("summary","Adjustment history ("+b.adjustments.length+")");details.append(title);for(const a of b.adjustments){const show=x=>x?fmt(x.start)+" – "+(x.end?fmt(x.end):"open"):"not recorded";details.append(el("p",new Date(a.at).toLocaleString("en-US",{timeZone:zone})+": "+show(a.before)+" → "+show(a.after)));}root.append(details);}
 }
 
