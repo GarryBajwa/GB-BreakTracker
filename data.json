@@ -2017,7 +2017,14 @@
         },
         {
           "name": "ISC",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1798438505776,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "RVNA",
