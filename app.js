@@ -62,6 +62,15 @@ function shiftTime(dt,value,windowBounds=bounds){
 }
 function timeInputValue(t){if(t==null)return "";let p=parts(t);return p.hour+":"+p.minute+":"+p.second;}
 function sameWall(value,t){const displayed=timeInputValue(t);return value===displayed||value===displayed.slice(0,5)||value+":00"===displayed;}
+function exactClock(t){const p=parts(t);return p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute+":"+p.second;}
+function validateAdjustmentTimes(start,end,now=Date.now()){
+  if(start>now)throw Error("Start "+exactClock(start)+" is in the future. Current Vancouver time: "+exactClock(now)+". Check AM/PM.");
+  if(end!==null&&end>now)throw Error("Return "+exactClock(end)+" is in the future. Current Vancouver time: "+exactClock(now)+". Check AM/PM or leave return blank if still on break.");
+  if(end!==null&&end<=start)throw Error("Return "+exactClock(end)+" must be later than start "+exactClock(start)+". Check both times and AM/PM.");
+}
+function correctionTimes(dt,prior,startValue,endValue){
+  return {start:prior&&sameWall(startValue,prior.start)?prior.start:shiftTime(dt,startValue),end:endValue?(prior?.end&&sameWall(endValue,prior.end)?prior.end:shiftTime(dt,endValue)):null};
+}
 function currentAdjustment(dt,shift,now=Date.now()){return shift===autoShift(now)&&dt===shiftDate()&&minute(now)<span();}
 function recordSignature(b){return b?JSON.stringify([b.start,b.end??null,b.duration,b.slot??null]):"";}
 function applyAdjustment(data,request,now=Date.now()){
@@ -75,9 +84,8 @@ function applyAdjustment(data,request,now=Date.now()){
   if(recordSignature(prior)!==signature)throw Error("This break was updated elsewhere. Reload before editing.");
   if(!prior&&p.removed)throw Error("Cannot add a break for a removed employee.");
   // Retain original seconds/milliseconds when the displayed value was not changed.
-  const start=prior&&sameWall(startValue,prior.start)?prior.start:shiftTime(dt,startValue);
-  const end=endValue?(prior?.end&&sameWall(endValue,prior.end)?prior.end:shiftTime(dt,endValue)):null;
-  if(start>now||end!==null&&(end>now||end<=start))throw Error("Start and end must be in the past or present, and end must be after start.");
+  const {start,end}=correctionTimes(dt,prior,startValue,endValue);
+  validateAdjustmentTimes(start,end,now);
   if(prior?.end&&end===null)throw Error("A completed break requires an end time.");
   if(p.breaks.some(b=>b!==prior&&start<(b.end??Infinity)&&b.start<(end??Infinity)))throw Error("This overlaps another break for this employee.");
   if(!prior&&p.breaks.filter(b=>b.duration===slot.duration).length>=slots.filter(x=>x.duration===slot.duration).length)throw Error("All breaks of this duration are already recorded.");
@@ -95,7 +103,7 @@ function renderAdjustment(){
   if(adjustKey!==k){adjustEmployee="";adjustSlot="";adjustDraft=false;}
   adjustKey=k;root.replaceChildren();$("summary").replaceChildren();
   const names={wka:"Weekday AM",wkp:"Weekday PM",wea:"Weekend AM",wep:"Weekend PM"};
-  root.append(el("h2",names[selected]+" · "+date));if(bounds[1]>1440)root.append(el("p","After-midnight times belong to the next calendar day of this shift."));
+  root.append(el("h2",names[selected]+" · "+date));root.append(el("p","Local time: "+exactClock(Date.now())+" (Vancouver). Enter actual start and return; double-check AM/PM."));if(bounds[1]>1440)root.append(el("p","After-midnight times belong to the next calendar day of this shift."));
   if(!ready){root.append(el("p","Loading current shift…"));return;}
   if(!currentAdjustment(date,selected)){root.append(el("p","No shift is currently in progress."));return;}
   const people=day().people;
@@ -123,7 +131,13 @@ function renderAdjustment(){
   field("Actual start",startInput);field("Actual return (leave blank if still on break)",endInput);
   const preview=el("p");root.append(preview);
   function updatePreview(){
-    try{if(!startInput.value){preview.textContent="";return;}let a=b&&sameWall(startInput.value,b.start)?b.start:shiftTime(date,startInput.value),z=endInput.value?(b?.end&&sameWall(endInput.value,b.end)?b.end:shiftTime(date,endInput.value)):Date.now();let elapsed=Math.floor((z-a)/1000);if(elapsed<0)throw Error("Return cannot be before start.");const over=Math.max(0,elapsed-slot.duration*60);preview.textContent="Elapsed: "+Math.floor(elapsed/60)+"m "+elapsed%60+"s · Overdue: "+Math.floor(over/60)+"m "+over%60+"s";}catch(e){preview.textContent=e.message;}
+    try{
+      if(!startInput.value){preview.textContent="";return;}
+      const {start,end}=correctionTimes(date,b,startInput.value,endInput.value);
+      validateAdjustmentTimes(start,end);
+      const elapsed=Math.floor(((end??Date.now())-start)/1000),over=Math.max(0,elapsed-slot.duration*60);
+      preview.textContent="Start: "+exactClock(start)+" · Return: "+(end===null?"still on break":exactClock(end))+" · Elapsed: "+Math.floor(elapsed/60)+"m "+elapsed%60+"s · Overdue: "+Math.floor(over/60)+"m "+over%60+"s";
+    }catch(e){preview.textContent=e.message;}
   }
   for(const input of [startInput,endInput])input.addEventListener("input",updatePreview);
   updatePreview();
@@ -133,6 +147,7 @@ function renderAdjustment(){
     if(!token){msg("Connect a GitHub token first.");return;}
     if(saving)return;
     if(!startInput.value){msg("Enter the actual start time.");return;}
+    try{const {start,end}=correctionTimes(date,b,startInput.value,endInput.value);validateAdjustmentTimes(start,end);if(b?.end&&end===null)throw Error("Enter the actual return time for a completed break.");}catch(e){msg(e.message);return;}
     const pin=prompt("Enter supervisor PIN to save adjustment");
     if(pin===null)return;if(pin.trim()!==String(3200+65)){msg("Incorrect supervisor PIN.");return;}
     const request={dt:date,shift:selected,index:Number(employee.value),expected:p.name,slotId:slot.id,signature:recordSignature(b),startValue:startInput.value,endValue:endInput.value};
