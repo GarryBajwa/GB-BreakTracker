@@ -2005,7 +2005,14 @@
         },
         {
           "name": "tmna",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1798427573760,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         }
       ]
     }
