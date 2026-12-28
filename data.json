@@ -1978,7 +1978,14 @@
         },
         {
           "name": "JGDP",
-          "breaks": []
+          "breaks": [
+            {
+              "start": 1798428770452,
+              "duration": 30,
+              "slot": "meal1",
+              "end": null
+            }
+          ]
         },
         {
           "name": "grdp",
